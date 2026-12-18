@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Portfolio Planner</title>
+  <link rel="stylesheet" href="styles.css" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">Portfolio Planner</div>
+    <nav class="stage-nav" aria-label="Stages">
+      <a href="#plan" class="nav-link" data-stage="plan">1. The Plan</a>
+      <a href="#assets" class="nav-link" data-stage="assets">2. Assets</a>
+      <a href="#stage3" class="nav-link" data-stage="stage3">3. Execution</a>
+    </nav>
+    <div class="data-actions">
+      <button id="export-btn" class="btn-secondary" title="Download backup JSON">Export</button>
+      <label class="btn-secondary file-label" title="Restore backup JSON">
+        Import
+        <input type="file" id="import-input" accept="application/json" hidden />
+      </label>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- STAGE 1: THE PLAN -->
+    <section id="stage-plan" class="stage-view">
+      <div class="stage-header">
+        <div>
+          <h1>Stage 1: The Plan</h1>
+          <p class="subtitle">Allocate your target portfolio across position types. Cash automatically absorbs the remainder to total 100%.</p>
+        </div>
+        <button id="reset-plan-btn" class="btn-secondary">Reset Defaults</button>
+      </div>
+
+      <div class="workspace-grid">
+        <div class="card chart-card">
+          <div class="chart-wrapper">
+            <canvas id="plan-chart"></canvas>
+          </div>
+          <div class="chart-total">Total: <span id="plan-total">100%</span></div>
+        </div>
+
+        <div class="card controls-card">
+          <h2>Position Allocations</h2>
+          <div id="plan-sliders" class="slider-list"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- STAGE 2: ASSETS IN EACH POSITION TYPE -->
+    <section id="stage-assets" class="stage-view hidden">
+      <div class="stage-header">
+        <div>
+          <h1>Stage 2: Assets by Position Type</h1>
+          <p class="subtitle">Assign tickers within each position type. Select one ticker as the default to absorb the remaining percentage.</p>
+        </div>
+        <div class="selector-group">
+          <label for="position-select">Position Type:</label>
+          <select id="position-select"></select>
+        </div>
+      </div>
+
+      <div class="workspace-grid">
+        <div class="card chart-card">
+          <div class="chart-wrapper">
+            <canvas id="assets-chart"></canvas>
+          </div>
+          <div class="chart-total" id="assets-chart-caption">Select or add tickers</div>
+        </div>
+
+        <div class="card controls-card">
+          <div class="controls-header">
+            <h2 id="assets-panel-title">Tickers</h2>
+            <span id="assets-plan-weight" class="badge"></span>
+          </div>
+
+          <form id="add-ticker-form" class="add-ticker-form">
+            <input
+              type="text"
+              id="ticker-input"
+              placeholder="Add ticker (e.g. VOO, AAPL, BTC)"
+              maxlength="12"
+              autocomplete="off"
+              required
+            />
+            <button type="submit" class="btn-primary">Add</button>
+          </form>
+          <p id="ticker-error" class="error-msg hidden"></p>
+
+          <div id="assets-sliders" class="slider-list"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- STAGE 3: PLACEHOLDER -->
+    <section id="stage-stage3" class="stage-view hidden">
+      <div class="card placeholder-card">
+        <h1>Stage 3: Coming Soon</h1>
+        <p class="subtitle">Your Stage 1 target weights and Stage 2 ticker allocations are automatically saved and ready to feed into Stage 3.</p>
+      </div>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
